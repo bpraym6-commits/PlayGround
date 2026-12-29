@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#9bd7d1" />
+  <title>GOAT CHAOS — Wildwood Valley</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500;700&family=Nunito:wght@500;700;800;900;1000&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="3D goat game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Goat Chaos home"><span class="brand-mark">G</span><span>GOAT<span class="brand-light">CHAOS</span></span></a>
+      <div class="top-actions"><button class="icon-btn" id="sound-btn" aria-label="Toggle sound">♫</button><button class="icon-btn" id="pause-btn" aria-label="Pause game">Ⅱ</button></div>
+    </header>
+    <section class="hud">
+      <div class="quest-card"><div class="quest-icon">✦</div><div><div class="eyebrow">TODAY'S MAYHEM</div><strong id="quest-text">Smash 5 things</strong><div class="quest-progress"><span id="quest-fill"></span></div></div><b id="quest-count">0 / 5</b></div>
+      <div class="score-card"><span class="score-icon">✧</span><div><div class="eyebrow">CHAOS POINTS</div><strong id="score">0000</strong></div></div>
+    </section>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="center-message" id="center-message"><span>✦</span><b>CHAOS!</b></div>
+    <div class="mobile-controls" id="controls">
+      <div class="stick-zone" id="stick-zone"><div class="stick-base"><div class="stick-knob" id="stick-knob"></div></div><span class="stick-label">MOVE</span></div>
+      <div class="action-buttons">
+        <button class="action-btn lick" data-action="lick"><span>〰</span><small>LICK</small></button>
+        <button class="action-btn jump" data-action="jump"><span>↟</span><small>JUMP</small></button>
+        <button class="action-btn bash" data-action="bash"><span>✹</span><small>HEADBUTT</small></button>
+      </div>
+    </div>
+    <div class="desktop-hint">WASD / ARROWS <span>MOVE</span><i>•</i> SPACE <span>JUMP</span><i>•</i> E <span>LICK</span><i>•</i> F <span>HEADBUTT</span></div>
+    <div class="screen" id="creator-screen">
+      <div class="creator-panel">
+        <div class="creator-copy"><div class="eyebrow">YOUR VALLEY. YOUR RULES.</div><h1>MAKE A<br><em>MENACE.</em></h1><p>Meet the newest troublemaker in Wildwood Valley.</p></div>
+        <div class="preview-wrap"><div class="preview-glow"></div><canvas id="preview"></canvas><span class="preview-caption">YOUR GOAT, YOUR WAY</span></div>
+        <div class="creator-controls">
+          <label class="field-label" for="goat-name">GIVE YOUR GOAT A NAME</label>
+          <input id="goat-name" maxlength="14" value="Pickles" autocomplete="off" />
+          <div class="choice-group"><div class="choice-heading"><span>COAT COLOR</span><b id="coat-name">Honey crunch</b></div><div class="swatches" id="coat-options"></div></div>
+          <div class="choice-group"><div class="choice-heading"><span>HORN STYLE</span><b id="horn-name">Classic</b></div><div class="pill-options" id="horn-options"></div></div>
+          <div class="choice-group"><div class="choice-heading"><span>ACCESSORY</span><b id="gear-name">None</b></div><div class="pill-options" id="gear-options"></div></div>
+          <button class="play-btn" id="play-btn"><span>LET'S CAUSE TROUBLE</span><b>↗</b></button>
+          <div class="tiny-note">No goats were harmed. Probably.</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen hidden" id="pause-screen"><div class="modal-card"><div class="eyebrow">TAKE A BREATHER</div><h2>PAUSED</h2><p>Your chaos can wait.</p><button class="play-btn" id="resume-btn"><span>BACK TO MAYHEM</span><b>↗</b></button><button class="text-btn" id="customize-btn">✦ &nbsp; CHANGE MY GOAT</button></div></div>
+    <div class="screen hidden" id="end-screen"><div class="modal-card"><div class="eyebrow">WILDWOOD VALLEY</div><h2>WHAT A MENACE.</h2><p id="final-stats">You made quite a mess.</p><button class="play-btn" id="again-btn"><span>CAUSE MORE TROUBLE</span><b>↗</b></button></div></div>
+    <div class="corner-note"><span class="live-dot"></span> WILDWOOD VALLEY <span>•</span> DAY 01</div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
